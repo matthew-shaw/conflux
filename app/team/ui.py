@@ -53,6 +53,7 @@ def list_teams() -> ResponseReturnValue:
             page=page,
             per_page=form.per_page.data,
             type=form.type.data,
+            include_gaps=True,
         )
         if page_out_of_range(teams, page):
             abort(404)
