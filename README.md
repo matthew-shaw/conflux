@@ -53,7 +53,7 @@ Components represent implementation-level building blocks such as APIs, librarie
 
 - Docker
 - For local Python development: [uv](https://docs.astral.sh/uv/) and Python. uv can install and manage the required Python version.
-- For local frontend development: Node.js 24.
+- For local frontend development: Node.js 26 (Lithium).
 
 ## Getting started
 
@@ -160,7 +160,7 @@ uv run --locked ruff format .
 
 ### Frontend
 
-The frontend workflow uses Node.js 24 and runs these commands from `web/`:
+The frontend workflow uses Node.js 26 (Lithium) and runs these commands from `web/`:
 
 ```shell
 cd web

@@ -45,7 +45,7 @@ For Python changes, run the same dependency audit, lint, formatting, type-check,
 
 If changes need formatting or safe automatic lint fixes, run `uv run --locked ruff check --fix .` and `uv run --locked ruff format .` before the checks above. Change dependency declarations in `pyproject.toml`, regenerate `uv.lock` with `uv lock`, and commit both files; never edit the lock file manually.
 
-For frontend changes, use Node.js 24 and run the same build command as the frontend Actions workflow:
+For frontend changes, use Node.js 26 (Lithium) and run the same build command as the frontend Actions workflow:
 
 ```shell
 cd web
