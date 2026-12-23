@@ -193,7 +193,7 @@ flowchart TB
     nginx(nginx:stable-alpine)
     node(node:krypton-alpine)
     postgres(postgres:18-alpine)
-    python(python:3.14-slim)
+    python(python:3.15-slim)
     valkey(valkey/valkey:9-alpine)
 
     compose -- Creates --> App & Cache & Web & DB

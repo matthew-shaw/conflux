@@ -11,10 +11,10 @@ RUN npm install && \
 
 
 # Stage 2: Build Python environment
-FROM python:3.14-slim AS app-builder
+FROM python:3.15-slim AS app-builder
 
 # Pin uv to the version used by the project.
-COPY --from=ghcr.io/astral-sh/uv:0.12.23 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
 
 # Use the Python already provided by the base image.
 ENV UV_PYTHON_DOWNLOADS=0 \
@@ -48,7 +48,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 
 # Stage 3: Final runtime image
-FROM python:3.14-slim
+FROM python:3.15-slim
 
 # Install only runtime libraries
 RUN apt-get update && apt-get install -y --no-install-recommends \

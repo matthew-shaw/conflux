@@ -29,7 +29,7 @@ If introducing intentional behavioural changes, update tests, API documentation,
 
 ## Before Completing Work
 
-Use uv 0.12.23 and Python 3.14, as pinned by `pyproject.toml` and `.python-version`. Do not install project dependencies with pip or use pip-tools. Sync the locked development environment and run Python commands through `uv run --locked`:
+Use uv 0.14.0 and Python 3.15, as pinned by `pyproject.toml` and `.python-version`. Do not install project dependencies with pip or use pip-tools. Sync the locked development environment and run Python commands through `uv run --locked`:
 
 ```shell
 uv sync --locked --dev
@@ -116,7 +116,7 @@ If a test fails after your changes, do not modify the test to force it to pass. 
 - **Style:** Do not use overly dense or decorative comment blocks (e.g., massive ASCII art headers or redundant file headers).
 - **In-line Comments:** Use in-line comments sparingly. They must only be used to explain complex logic, non-obvious intent, or specific domain context. Do not use them to explain what the code is doing line-by-line.
 - **Language:** All documentation, docstrings, and comments must use **UK English** (e.g., _behaviour_, _initialise_, _authorised_).
-- **Type Information:** Since the codebase targets Python 3.14 and uses strict type hinting, avoid duplicating type information within docstrings. Let the type annotations serve as the source of truth.
+- **Type Information:** Since the codebase targets Python 3.15 and uses strict type hinting, avoid duplicating type information within docstrings. Let the type annotations serve as the source of truth.
 
 ## Database & ORM Expectations (SQLAlchemy)
 
