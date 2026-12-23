@@ -29,27 +29,27 @@
   },
   "homepage": "https://github.com/matthew-shaw/conflux#readme",
   "dependencies": {
-    "govuk-frontend": "6.5.1"
+    "govuk-frontend": "6.6.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.7",
-    "@babel/preset-env": "^7.29.7",
+    "@babel/core": "^8.1.9",
+    "@babel/preset-env": "^8.1.5",
     "@eslint/js": "^10.0.1",
     "babel-loader": "^10.1.1",
     "copy-webpack-plugin": "^14.0.0",
     "css-loader": "^7.1.5",
     "css-minimizer-webpack-plugin": "^8.0.0",
-    "eslint": "^10.12.0",
-    "eslint-config-prettier": "^10.1.8",
-    "globals": "^17.13.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
     "mini-css-extract-plugin": "^2.10.2",
-    "npm-check-updates": "^22.2.9",
-    "postcss-loader": "^8.2.1",
-    "postcss-preset-env": "^11.6.1",
-    "prettier": "^3.9.10",
-    "sass": "^1.105.1",
-    "sass-loader": "^16.0.8",
-    "webpack": "^5.111.1",
-    "webpack-cli": "^7.2.3"
+    "npm-check-updates": "^23.1.1",
+    "postcss-loader": "^8.2.2",
+    "postcss-preset-env": "^11.6.3",
+    "prettier": "^3.10.3",
+    "sass": "^2.3.0",
+    "sass-loader": "^17.2.0",
+    "webpack": "^5.114.2",
+    "webpack-cli": "^7.3.3"
   }
 }
