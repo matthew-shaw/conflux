@@ -122,13 +122,12 @@ def _populate_person_form(form: PersonForm, person: Person) -> None:
     form.manager.data = str(person.manager_id) if person.manager_id else ""
 
 
-def _set_gap_form_choices(form: GapForm, context: str) -> None:
+def _set_gap_form_choices(form: GapForm) -> None:
     """Populate active role and team choices for the gap form."""
     try:
         roles: list[Role] = get_active_roles()
         teams: list[Team] = get_active_teams()
     except SQLAlchemyError:
-        logger.exception(f"Database error retrieving options for {context} gap form")
         abort(503)
     form.role.choices = [(str(role.id), role.name) for role in roles]
     form.team.choices = [("", "Select a team")] + [(str(team.id), team.name) for team in teams]
@@ -235,7 +234,7 @@ def create_gap_view() -> ResponseReturnValue:
     A `team` query parameter preselects the team, for links from a team page.
     """
     form = GapForm()
-    _set_gap_form_choices(form, "create")
+    _set_gap_form_choices(form)
     if request.method == "GET" and (team_id := request.args.get("team", "")):
         form.team.data = team_id
 
@@ -250,14 +249,12 @@ def create_gap_view() -> ResponseReturnValue:
             logger.warning("Gap role or team not found while creating gap", exc_info=True)
             abort(404)
         except SQLAlchemyError:
-            logger.exception("Database error creating gap")
             abort(503)
         gap_url = url_for("person_ui.view", id=gap.id)
         flash(
             f'<a href="{gap_url}" class="govuk-notification-banner__link">{gap.display_name}</a> has been created',
             "success",
         )
-        logger.info(f"Created gap id={gap.id}")
         return redirect(url_for("person_ui.list_people"))
     return render_template("create-gap.html", title="Add a gap", form=form)
 
@@ -281,10 +278,8 @@ def delete_gap_view(id: UUID) -> ResponseReturnValue:
         except NoResultFound:
             abort(404)
         except SQLAlchemyError:
-            logger.exception(f"Database error deleting gap {id}")
             abort(503)
         flash(f"{display_name} has been removed", "success")
-        logger.info(f"Deleted gap id={id}")
         return redirect(url_for("person_ui.list_people"))
 
     return render_template("delete-gap.html", title="Remove gap", gap=gap, form=form)
@@ -293,7 +288,7 @@ def delete_gap_view(id: UUID) -> ResponseReturnValue:
 def _edit_gap(gap: Person) -> ResponseReturnValue:
     """Edit only a gap's employment type, role and team; it is never converted to a person."""
     form = GapForm()
-    _set_gap_form_choices(form, "edit")
+    _set_gap_form_choices(form)
 
     if request.method == "GET":
         form.employment.data = gap.employment
@@ -308,17 +303,14 @@ def _edit_gap(gap: Person) -> ResponseReturnValue:
                 team_id=UUID(form.team.data) if form.team.data else None,
             )
         except NoResultFound:
-            logger.warning(f"Gap not found while editing gap {gap.id}", exc_info=True)
             abort(404)
         except SQLAlchemyError:
-            logger.exception(f"Database error editing gap {gap.id}")
             abort(503)
         gap_url = url_for("person_ui.view", id=gap.id)
         flash(
             f'<a href="{gap_url}" class="govuk-notification-banner__link">{gap.display_name}</a> has been updated',
             "success",
         )
-        logger.info(f"Edited gap id={gap.id}")
         return redirect(url_for("person_ui.list_people"))
 
     return render_template("edit-gap.html", title="Edit gap", gap=gap, form=form)
