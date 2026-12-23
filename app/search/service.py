@@ -46,8 +46,10 @@ def search_entries(query: str) -> list[dict[str, object]]:
         services = (
             db.session.execute(
                 db.select(Service).filter(
-                    Service.name.ilike(search_pattern),
-                    Service.description.ilike(search_pattern),
+                    or_(
+                        Service.name.ilike(search_pattern),
+                        Service.description.ilike(search_pattern),
+                    )
                 )
             )
             .scalars()

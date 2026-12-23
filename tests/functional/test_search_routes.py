@@ -80,6 +80,30 @@ def test_search_matches_role_grade_and_person_location(app: Flask, test_client: 
     assert "Alice Example" in body
 
 
+def test_search_matches_service_name_or_description(app: Flask, test_client: FlaskClient) -> None:
+    """
+    GIVEN services where only the name or description matches the query
+    WHEN the search page is queried
+    THEN both services are returned.
+    """
+    app.config["RATELIMIT_ENABLED"] = False
+    with app.app_context():
+        db.session.add_all(
+            [
+                Service(name="NameSearchToken Service", description="Unrelated description"),
+                Service(name="Unrelated service", description="NameSearchToken description"),
+            ]
+        )
+        db.session.commit()
+
+    response = test_client.get("/search/?q=NameSearchToken")
+
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert "NameSearchToken Service" in body
+    assert "Unrelated service" in body
+
+
 def test_search_without_query_does_not_call_search_service(
     app: Flask,
     test_client: FlaskClient,
