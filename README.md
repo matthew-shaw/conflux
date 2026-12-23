@@ -191,7 +191,7 @@ This project uses Docker Compose to provision containers:
 flowchart TB
     compose(compose.yml)
     nginx(nginx:stable-alpine)
-    node(node:krypton-alpine)
+    node(node:lithium-alpine)
     postgres(postgres:18-alpine)
     python(python:3.15-slim)
     valkey(valkey/valkey:9-alpine)

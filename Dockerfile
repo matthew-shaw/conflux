@@ -1,5 +1,5 @@
 # Stage 1: Build static web assets
-FROM node:krypton-alpine AS web-builder
+FROM node:lithium-alpine AS web-builder
 
 WORKDIR /web
 
