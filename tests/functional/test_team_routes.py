@@ -103,6 +103,36 @@ def test_edit_team_updates_type(app, test_client) -> None:
         assert updated_team.type == "Platform"
 
 
+def test_edit_team_preserves_type_removed_from_configuration(app, test_client) -> None:
+    """
+    GIVEN an existing team whose type is no longer configured
+    WHEN the team is edited without changing its type
+    THEN the saved type remains valid and is preserved.
+    """
+    from app import db
+    from app.models import Team
+
+    app.config["TEAM_TYPES"] = ["Platform"]
+    with app.app_context():
+        team = Team(name="Product Team", type="Legacy Type")
+        db.session.add(team)
+        db.session.commit()
+        team_id = team.id
+
+    response = test_client.post(
+        f"/teams/{team_id}/edit",
+        data={"name": "Updated Product Team", "type": "Legacy Type"},
+        follow_redirects=True,
+    )
+
+    assert response.status_code == 200
+    with app.app_context():
+        updated_team = db.session.get(Team, team_id)
+        assert updated_team is not None
+        assert updated_team.name == "Updated Product Team"
+        assert updated_team.type == "Legacy Type"
+
+
 def test_team_type_filter_and_sort(app, test_client) -> None:
     """
     GIVEN teams with different configured types
