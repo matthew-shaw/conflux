@@ -50,13 +50,7 @@ module.exports = {
           loader: "babel-loader",
           options: {
             presets: [
-              [
-                "@babel/preset-env",
-                {
-                  bugfixes: true,
-                  loose: true,
-                },
-              ],
+              "@babel/preset-env",
             ],
           },
         },

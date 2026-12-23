@@ -2,7 +2,7 @@
   "openapi": "3.2.0",
   "info": {
     "title": "Conflux",
-    "version": "0.13.1",
+    "version": "0.14.0",
     "description": "Read-only API for roles, people, teams, and services."
   },
   "servers": [
@@ -49,7 +49,7 @@
           {
             "name": "sort",
             "in": "query",
-            "description": "Field to sort roles by.",
+            "description": "Field to sort roles by. Name sorts ascending; grade and profession sort ascending with name as a tie-breaker; updated sorts newest first.",
             "schema": {
               "type": "string",
               "enum": ["name", "grade", "profession", "updated"],
@@ -145,7 +145,7 @@
           {
             "name": "sort",
             "in": "query",
-            "description": "Field to sort people by.",
+            "description": "Field to sort people by. Name sorts ascending; location and employment sort ascending with name as a tie-breaker; updated sorts newest first.",
             "schema": {
               "type": "string",
               "enum": ["name", "location", "employment", "updated"],
@@ -175,7 +175,7 @@
           {
             "name": "profession",
             "in": "query",
-            "description": "Filter people by their assigned role's profession.",
+            "description": "Filter people by the exact profession of their assigned role. Omit this parameter or leave it empty to include all people, including those whose role has no assigned profession.",
             "schema": {
               "type": "string"
             }
@@ -258,11 +258,19 @@
           {
             "name": "sort",
             "in": "query",
-            "description": "Field to sort teams by.",
+            "description": "Field to sort teams by. Name sorts ascending; type sorts ascending with name as a tie-breaker; updated sorts newest first.",
             "schema": {
               "type": "string",
-              "enum": ["name", "updated"],
+              "enum": ["name", "type", "updated"],
               "default": "name"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "description": "Filter teams by the exact stored type string. Values normally come from TEAM_TYPES, but previously stored values can remain after configuration changes. Omit this parameter or leave it empty to include all teams, including teams without a type.",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -346,7 +354,7 @@
           {
             "name": "sort",
             "in": "query",
-            "description": "Field to sort services by.",
+            "description": "Field to sort services by. Name sorts ascending; updated sorts newest first.",
             "schema": {
               "type": "string",
               "enum": ["name", "updated"],
@@ -592,7 +600,7 @@
       "TeamNested": {
         "type": "object",
         "description": "A lightweight representation of a team.",
-        "required": ["id", "name", "updated_at"],
+        "required": ["id", "name", "type", "updated_at"],
         "properties": {
           "id": {
             "type": "string",
@@ -603,6 +611,10 @@
             "type": "string",
             "description": "Display name of the team.",
             "examples": ["Byte Club"]
+          },
+          "type": {
+            "type": ["string", "null"],
+            "description": "Team type label, or null when no type has been assigned. Values normally come from TEAM_TYPES; previously stored values can remain after configuration changes."
           },
           "updated_at": {
             "type": "string",
@@ -657,6 +669,7 @@
           "location",
           "employment",
           "updated_at",
+          "role",
           "reports"
         ],
         "properties": {
@@ -757,7 +770,7 @@
           },
           "people": {
             "type": "array",
-            "description": "People assigned to this role.",
+            "description": "Active people assigned to this role.",
             "items": {
               "$ref": "#/components/schemas/PersonNested"
             }
@@ -767,7 +780,7 @@
       "Team": {
         "type": "object",
         "description": "Detailed representation of a team.",
-        "required": ["id", "name", "updated_at", "people", "services"],
+        "required": ["id", "name", "type", "updated_at", "people", "services"],
         "properties": {
           "id": {
             "type": "string",
@@ -778,6 +791,10 @@
             "type": "string",
             "description": "Display name of the team.",
             "examples": ["Byte Club"]
+          },
+          "type": {
+            "type": ["string", "null"],
+            "description": "Team type label, or null when no type has been assigned. Values normally come from TEAM_TYPES; previously stored values can remain after configuration changes."
           },
           "updated_at": {
             "type": "string",
@@ -791,7 +808,7 @@
           },
           "people": {
             "type": "array",
-            "description": "People assigned to this team.",
+            "description": "Active people assigned to this team.",
             "items": {
               "$ref": "#/components/schemas/PersonNested"
             }

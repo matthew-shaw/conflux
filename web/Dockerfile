@@ -1,4 +1,4 @@
-FROM node:krypton-alpine AS builder
+FROM node:lithium-alpine AS builder
 
 WORKDIR /web
 
